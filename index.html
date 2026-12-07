@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Manhattan 2 bed, 1 bath rental listings under $5,000 with doorman, elevator, and laundry in unit or in building." />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#23221e" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#232220" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="NYC Rentals" />
+<link rel="icon" href="data:," />
+<title>NYC Rental Apartment Listings: Manhattan under $5,000</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  /* Beige ground, warm white surfaces, charcoal framing, bush green for
+     positive actions, blue grey secondary accents, orange only for
+     View on site buttons. */
+  --bg:#ece0ca; --bg-soft:#f4ecd9; --surface:#fffaf0; --surface2:#efe4cd;
+  --ink:#28261f; --muted:#5d5648; --line:#d9c9a9; --line-soft:rgba(40,38,31,.10);
+  --bush:#3d5c39; --bush-deep:#2f4a2d; --bush-soft:#e2ead4; --bush-ink:#fffaf0;
+  --bluegrey:#5f7582; --bluegrey-dark:#3f5766; --bluegrey-bg:#e0e8eb; --bluegrey-line:#b3c3ca;
+  --orange:#b44c08; --orange-hover:#9c4006; --orange-active:#843505; --orange-ink:#ffffff;
+  --warn:#7a5510; --warn-bg:#f4e4bd;
+  --hero-bg:#23221e; --hero-bg2:#2e2c26; --hero-ink:#fff8ea; --hero-muted:#d9cfb8;
+  --hero-line:rgba(255,248,234,.16); --hero-accent:#b7cb9f;
+  --shadow:0 1px 2px rgba(40,38,31,.05),0 18px 44px -18px rgba(40,38,31,.28);
+  --shadow-card:0 1px 2px rgba(40,38,31,.04),0 14px 34px -20px rgba(40,38,31,.32);
+  --sat:env(safe-area-inset-top,0px); --sab:env(safe-area-inset-bottom,0px);
+  --sal:env(safe-area-inset-left,0px); --sar:env(safe-area-inset-right,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#1d1c19; --bg-soft:#24221e; --surface:#2b2924; --surface2:#37332b;
+  --ink:#f7efdd; --muted:#d3c5aa; --line:#4d4638; --line-soft:rgba(247,239,221,.12);
+  --bush:#a9c795; --bush-deep:#bcd6ab; --bush-soft:#31402c; --bush-ink:#1f2d1d;
+  --bluegrey:#a8bfca; --bluegrey-dark:#c3d4dc; --bluegrey-bg:#33424b; --bluegrey-line:#5f7582;
+  --warn:#eec27a; --warn-bg:#453719;
+  --hero-bg:#161511; --hero-bg2:#201e19;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 18px 44px -18px rgba(0,0,0,.65);
+  --shadow-card:0 1px 2px rgba(0,0,0,.28),0 14px 34px -20px rgba(0,0,0,.7); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;color:var(--ink);font-family:"Libre Franklin",system-ui,sans-serif;font-size:16px;line-height:1.55;overflow-x:hidden;-webkit-tap-highlight-color:transparent;
+  background:linear-gradient(180deg,var(--bg-soft) 0,var(--bg) 520px,var(--bg) 100%)}
+img{max-width:100%}
+h1,h2,h3{font-family:"Newsreader",Georgia,serif;line-height:1.08;margin:0;font-weight:600}
+a{color:var(--bush)}
+button,[role="button"]{touch-action:manipulation}
+button,select,input:not([type="checkbox"]),textarea{min-height:44px}
+.wrap{max-width:1140px;margin:0 auto;padding-left:max(22px,var(--sal));padding-right:max(22px,var(--sar))}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:16px;top:-60px;z-index:50;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:999px;font-weight:700;text-decoration:none;transition:top .15s ease}
+.skip-link:focus{top:calc(12px + var(--sat))}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--bluegrey);outline-offset:2px}
+
+/* ---------- Editorial hero ---------- */
+.hero{background:radial-gradient(120% 140% at 85% -20%,var(--hero-bg2) 0,var(--hero-bg) 55%);color:var(--hero-ink);
+  border-radius:0 0 38px 38px;padding:calc(18px + var(--sat)) 0 92px}
+.appbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:18px;border-bottom:1px solid var(--hero-line);
+  font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.appbar-left{display:inline-flex;align-items:center;gap:10px}
+.appbar-left .dot{width:9px;height:9px;border-radius:50%;background:var(--hero-accent);flex:0 0 auto}
+.appbar-right{color:var(--hero-muted);letter-spacing:.12em;text-align:right}
+.hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px;align-items:center;padding-top:44px}
+.eyebrow{margin:0 0 18px;font-size:.8rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--hero-accent)}
+.hero h1{font-size:clamp(2.25rem,4.3vw,3.45rem);letter-spacing:-.01em;max-width:12em;line-height:1.12}
+.hero h1 em{font-style:italic;color:var(--hero-accent)}
+.hero .lede{margin:22px 0 0;font-size:1.06rem;line-height:1.65;color:var(--hero-muted);max-width:31em}
+.hero .lede strong{color:var(--hero-ink)}
+.criteria-line{margin:26px 0 0;padding-top:20px;border-top:1px solid var(--hero-line);
+  font-size:.95rem;font-weight:700;line-height:1.9;color:var(--hero-ink)}
+.criteria-line .sep{color:var(--hero-accent);padding:0 .35em}
+.areas{margin:6px 0 0;font-size:.88rem;line-height:1.7;color:var(--hero-muted)}
+/* The selected photo, complete and uncropped, framed like a print on a
+   warm white mat. Nothing is overlaid on the image. */
+.hero-photo{margin:0;background:var(--surface);padding:12px;border-radius:28px;box-shadow:0 34px 70px -28px rgba(0,0,0,.65);line-height:0}
+.hero-photo img{display:block;width:100%;height:auto;aspect-ratio:1344 / 768;object-fit:contain;border-radius:18px}
+
+/* ---------- Snapshot panel: stats, scan schedule, refresh ---------- */
+.snapshot{position:relative;z-index:2;margin-top:-58px}
+.snapshot-card{background:var(--surface);border:1px solid var(--line-soft);border-radius:28px;box-shadow:var(--shadow);
+  display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);overflow:hidden}
+.stats{display:grid;grid-template-columns:.8fr 1fr 1.4fr 1.05fr;align-content:center}
+.stat{padding:26px 22px}
+.stat + .stat{border-left:1px solid var(--line-soft)}
+.stat b{display:block;font-family:"Newsreader",Georgia,serif;font-size:2rem;font-weight:700;line-height:1.05;white-space:nowrap}
+.stat:first-child b{color:var(--bush)}
+.stat-range b{font-size:1.45rem;padding-top:.35rem}
+.stat small{display:block;margin-top:6px;color:var(--muted);font-size:.8rem;line-height:1.45}
+.refresh-box{border-left:1px solid var(--line-soft);background:var(--bluegrey-bg);padding:24px 26px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.refresh-label{font-size:.7rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--bluegrey-dark)}
+.refresh-schedule{font-family:"Newsreader",Georgia,serif;font-size:1.28rem;font-weight:700;line-height:1.25}
+.refresh-sub{font-size:.86rem;line-height:1.5;color:var(--muted)}
+.refresh-btn{align-self:flex-start;margin-top:12px;background:var(--bush);color:var(--bush-ink);border:1px solid var(--bush);
+  border-radius:999px;padding:11px 26px;font:inherit;font-size:.95rem;font-weight:700;cursor:pointer;min-height:48px}
+.refresh-btn:hover:not(:disabled){filter:brightness(1.1)}
+.refresh-btn:active:not(:disabled){filter:brightness(.94)}
+.refresh-btn:disabled{opacity:.55;cursor:not-allowed}
+.refresh-progress{margin-top:14px}
+.refresh-track{height:4px;background:var(--surface);border-radius:999px;overflow:hidden;width:100%}
+.refresh-fill{height:100%;width:0%;background:var(--bush);border-radius:999px}
+.refresh-status{margin:8px 0 0;font-size:.88rem;font-weight:600;line-height:1.45}
+.refresh-status span{color:var(--muted);font-weight:500}
+
+/* ---------- Filter toolbar: in the page flow, never floating ---------- */
+.toolbar{position:static;margin-top:26px}
+.toolbar-card{background:var(--surface);border:1px solid var(--line-soft);border-radius:28px;box-shadow:var(--shadow-card);padding:22px 24px 18px}
+.toolbar-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:14px}
+.toolbar-title{font-family:"Newsreader",Georgia,serif;font-size:1.3rem;font-weight:700}
+.toolbar-hint{font-size:.84rem;color:var(--muted)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{border:1px solid var(--bluegrey-line);background:transparent;color:var(--ink);border-radius:999px;
+  padding:10px 17px;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;min-height:44px;transition:background .15s ease,color .15s ease,border-color .15s ease}
+.seg button:hover{border-color:var(--bluegrey);background:var(--bluegrey-bg)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg-soft);border-color:var(--ink)}
+.toolbar-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.toolbar select,.toolbar input[type="search"]{font:inherit;font-size:16px;padding:10px 16px;border:1px solid var(--line);
+  border-radius:999px;background:var(--bg-soft);color:var(--ink);min-height:48px}
+.toolbar input[type="search"]{flex:1;min-width:170px}
+.shortlist-btn{background:var(--bush);color:var(--bush-ink);border:1px solid var(--bush);border-radius:999px;
+  padding:10px 20px;font:inherit;font-weight:700;cursor:pointer;min-height:48px}
+.shortlist-btn:hover{filter:brightness(1.1)}
+.shortlist-btn:active{filter:brightness(.94)}
+.filter-status{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin-top:6px}
+.filter-status p{margin:0;font-size:.9rem;font-weight:600;color:var(--muted)}
+.clear-filters{flex:0 0 auto;border:1px solid var(--bluegrey-line);background:transparent;color:var(--bluegrey-dark);
+  border-radius:999px;padding:9px 16px;font:inherit;font-size:.88rem;font-weight:700;cursor:pointer;min-height:44px}
+.clear-filters:hover{background:var(--bluegrey-bg)}
+.clear-filters[hidden]{display:none}
+
+/* ---------- Sections ---------- */
+main{padding-bottom:8px}
+section{padding:54px 0 4px;scroll-margin-top:20px}
+.sec-label{display:inline-flex;align-items:center;margin:0 0 12px;padding:6px 13px;border-radius:999px;
+  background:var(--bush-soft);color:var(--bush-deep);font-size:.8rem;font-weight:700;line-height:1.3}
+#near .sec-label,#coverage .sec-label{background:var(--bluegrey-bg);color:var(--bluegrey-dark)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px 44px;align-items:end}
+.sec-head h2{font-size:clamp(1.9rem,3.6vw,2.6rem);letter-spacing:-.01em}
+.sec-head p{color:var(--muted);margin:0;font-size:.98rem;line-height:1.65}
+.note{display:flex;gap:16px;background:var(--bush-soft);border:1px solid var(--line-soft);border-radius:24px;
+  padding:20px 24px;margin-top:30px;font-size:.95rem;line-height:1.65}
+.note .note-mark{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--bush);color:var(--bush-ink);
+  display:inline-flex;align-items:center;justify-content:center;font-family:"Newsreader",Georgia,serif;font-weight:700;font-size:1.05rem}
+.note p{margin:0}
+
+/* ---------- Listing cards ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:22px;margin-top:28px}
+#exactGrid{grid-template-columns:repeat(auto-fill,minmax(min(440px,100%),1fr))}
+.card{background:var(--surface);border:1px solid var(--line-soft);border-radius:26px;padding:26px;
+  box-shadow:var(--shadow-card);display:flex;flex-direction:column;gap:13px;min-width:0}
+.card .top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.price{font-family:"Newsreader",Georgia,serif;font-size:2.15rem;font-weight:700;line-height:1;white-space:nowrap}
+.price small{font-size:.88rem;font-family:"Libre Franklin",sans-serif;font-weight:500;color:var(--muted)}
+.badge{font-size:.7rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;border-radius:999px;padding:7px 13px;white-space:nowrap}
+.badge.exact{background:var(--bush);color:var(--bush-ink)}
+.badge.near{background:var(--warn-bg);color:var(--warn)}
+.card h3{font-size:1.38rem;line-height:1.2;overflow-wrap:break-word}
+.card .hood{color:var(--muted);font-size:.9rem;margin-top:3px;overflow-wrap:break-word}
+.facts{display:flex;flex-wrap:wrap;gap:7px}
+.facts span{background:var(--surface2);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:.83rem;font-weight:600}
+.laundry{display:flex;align-items:center;gap:10px;border-radius:16px;padding:11px 14px;font-size:.92rem;font-weight:700;line-height:1.35}
+.laundry.confirmed{background:var(--bush-soft);color:var(--bush-deep)}
+.laundry.unconfirmed{background:var(--warn-bg);color:var(--warn)}
+.laundry .mark{flex:0 0 auto;width:23px;height:23px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:2px solid currentColor;font-size:.82rem;font-weight:800}
+ul.verify{list-style:none;margin:0;padding:0;font-size:.93rem;line-height:1.55}
+.verify li{position:relative;padding:4px 0 4px 20px}
+.verify li::before{content:"•";position:absolute;left:4px;top:4px;color:var(--bush);font-weight:800}
+.why{font-size:.92rem;background:var(--bg-soft);border:1px solid var(--line-soft);border-radius:16px;padding:13px 16px;line-height:1.6}
+.why b{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:3px;color:var(--warn)}
+.card .actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:auto;padding-top:8px}
+.card .actions .primary{grid-column:1 / -1}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:11px 16px;border-radius:999px;
+  font-weight:700;font-size:.93rem;text-decoration:none;cursor:pointer;border:1px solid var(--bluegrey-line);
+  background:transparent;color:var(--bluegrey-dark);text-align:center;transition:background .15s ease,filter .15s ease}
+.btn:hover{background:var(--bluegrey-bg)}
+.btn:active{filter:brightness(.96)}
+.btn.primary{background:var(--bush);border-color:var(--bush);color:var(--bush-ink)}
+.btn.primary:hover{filter:brightness(1.1)}
+/* Orange is used only for the View on site listing buttons. */
+.btn.view-site{background:var(--orange);border-color:var(--orange);color:var(--orange-ink);min-height:54px;font-size:.98rem}
+.btn.view-site:hover{background:var(--orange-hover);border-color:var(--orange-hover);color:var(--orange-ink);filter:none}
+.btn.view-site:active{background:var(--orange-active);border-color:var(--orange-active);color:var(--orange-ink);filter:none}
+.btn.view-site:focus-visible{outline:3px solid var(--bluegrey-dark);outline-offset:3px}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--bg-soft);border-color:var(--ink)}
+.btn[aria-pressed="true"]:hover{background:var(--ink);color:var(--bg-soft)}
+.empty{display:none;background:var(--surface);border:1px dashed var(--bluegrey-line);border-radius:24px;padding:28px;text-align:center;color:var(--muted);margin-top:28px}
+
+/* ---------- Shortlist drawer ---------- */
+.drawer{display:none;background:var(--surface);border:1px solid var(--line-soft);border-radius:26px;padding:26px;box-shadow:var(--shadow-card)}
+.drawer.open{display:block}
+.drawer textarea{width:100%;min-height:120px;font:inherit;font-size:16px;padding:14px 16px;border:1px solid var(--line);
+  border-radius:16px;background:var(--bg-soft);color:var(--ink)}
+.drawer-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+
+/* ---------- Coverage ---------- */
+.table-scroll{margin-top:28px;background:var(--surface);border:1px solid var(--line-soft);border-radius:26px;
+  box-shadow:var(--shadow-card);overflow:hidden}
+table{width:100%;border-collapse:collapse}
+th,td{padding:17px 22px;text-align:left;border-bottom:1px solid var(--line-soft);font-size:.95rem;line-height:1.55;vertical-align:top}
+th{background:var(--bluegrey-bg);color:var(--bluegrey-dark);font-size:.74rem;text-transform:uppercase;letter-spacing:.1em}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:center}
+td.num{font-family:"Newsreader",Georgia,serif;font-size:1.35rem;font-weight:700;font-variant-numeric:tabular-nums}
+
+/* ---------- Calculator + checklist ---------- */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:28px}
+.panel{background:var(--surface);border:1px solid var(--line-soft);border-radius:26px;padding:28px;box-shadow:var(--shadow-card)}
+.panel h3{font-size:1.45rem;margin-bottom:8px}
+.calc-panel{background:var(--hero-bg);color:var(--hero-ink);border-color:transparent}
+.calc-panel label{display:block;font-size:.88rem;font-weight:700;margin:16px 0 6px;color:var(--hero-muted)}
+.calc-panel input,.calc-panel select{width:100%;font:inherit;font-size:16px;padding:11px 16px;border:1px solid var(--hero-line);
+  border-radius:14px;background:rgba(255,248,234,.08);color:var(--hero-ink);min-height:50px}
+.calc-panel select option{color:#28261f}
+.calc-out{margin-top:20px;background:rgba(183,203,159,.14);border:1px solid rgba(183,203,159,.35);border-radius:16px;
+  padding:16px 18px;font-size:.96rem;line-height:1.65;color:var(--hero-muted)}
+.calc-out b{font-family:"Newsreader",Georgia,serif;font-size:1.35rem;color:var(--hero-ink)}
+.checklist{list-style:none;margin:4px 0 0;padding:0}
+.checklist li{padding:13px 0 13px 22px;position:relative;border-bottom:1px solid var(--line-soft);font-size:.96rem;font-weight:600;line-height:1.45}
+.checklist li:last-child{border-bottom:0}
+.checklist li::before{content:"•";position:absolute;left:4px;top:13px;color:var(--bush);font-weight:800}
+.checklist small{display:block;color:var(--muted);font-weight:400;margin-top:3px;line-height:1.55}
+
+/* ---------- Footer ---------- */
+footer{margin-top:64px;background:var(--hero-bg);color:var(--hero-muted);border-radius:38px 38px 0 0;
+  padding:44px 0 calc(48px + var(--sab));font-size:.92rem;line-height:1.65}
+footer strong{color:var(--hero-ink);font-family:"Newsreader",Georgia,serif;font-size:1.2rem}
+footer .srcs{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}
+footer .srcs a{border:1px solid var(--hero-line);border-radius:999px;padding:10px 17px;text-decoration:none;
+  color:var(--hero-ink);font-weight:700;font-size:.87rem;display:inline-flex;align-items:center;min-height:46px}
+footer .srcs a:hover{background:rgba(255,248,234,.1)}
+footer p{margin:0;max-width:62em}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* ---------- iPhone / small screens (430px, 390px and below) ---------- */
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:30px;padding-top:34px}
+  .snapshot-card{grid-template-columns:1fr}
+  .refresh-box{border-left:0;border-top:1px solid var(--line-soft)}
+  .sec-head{grid-template-columns:1fr;gap:10px}
+  .two{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .wrap{padding-left:max(18px,var(--sal));padding-right:max(18px,var(--sar))}
+  .hero{border-radius:0 0 30px 30px;padding-bottom:84px}
+  .appbar{font-size:.7rem;letter-spacing:.13em;padding-bottom:15px}
+  .appbar-right{letter-spacing:.08em}
+  .hero-grid{gap:26px;padding-top:28px}
+  .eyebrow{margin-bottom:13px;font-size:.74rem}
+  .hero h1{font-size:2.2rem;max-width:12em}
+  .hero .lede{margin-top:16px;font-size:1rem;line-height:1.6}
+  .criteria-line{margin-top:20px;padding-top:16px;font-size:.92rem;line-height:1.85}
+  .hero-photo{padding:8px;border-radius:24px}
+  .hero-photo img{border-radius:16px}
+  .snapshot{margin-top:-52px}
+  .snapshot-card{border-radius:24px}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat{padding:19px 18px}
+  .stat:nth-child(3){border-left:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--line-soft)}
+  .stat b{font-size:1.6rem}
+  .stat-range b{font-size:1.08rem;padding-top:.55rem}
+  .stat small{font-size:.77rem}
+  .refresh-box{padding:20px}
+  .refresh-schedule{font-size:1.18rem}
+  .refresh-btn{width:100%;min-height:52px;font-size:1rem}
+  .toolbar{margin-top:20px}
+  .toolbar-card{border-radius:24px;padding:19px 18px 14px}
+  .toolbar-hint{display:none}
+  .seg{gap:7px}
+  .seg button{padding:10px 14px;font-size:.88rem}
+  .toolbar-row{gap:8px}
+  .toolbar select{flex:0 0 auto;min-height:50px}
+  .toolbar input[type="search"]{flex:1 1 130px;min-width:0;min-height:50px}
+  .shortlist-btn{flex:1 1 100%;min-height:50px}
+  section{padding:40px 0 2px}
+  .note{gap:12px;padding:17px 18px;border-radius:20px;margin-top:24px;font-size:.92rem}
+  .note .note-mark{width:30px;height:30px;font-size:.95rem}
+  .grid{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:22px}
+  .card{padding:21px;border-radius:24px;gap:11px}
+  .price{font-size:1.95rem}
+  .card h3{font-size:1.24rem}
+  .card .actions .btn{width:100%;min-height:52px;padding:11px 8px}
+  .drawer{padding:21px;border-radius:24px}
+  .drawer-actions{flex-direction:column}
+  .drawer-actions .btn{width:100%;min-height:52px}
+  /* Coverage table becomes stacked cards, no sideways scroll */
+  .table-scroll{margin-top:22px;background:transparent;border:0;box-shadow:none;overflow:visible;border-radius:0}
+  table,thead,tbody,tr,td{display:block;width:100%}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  tbody tr{background:var(--surface);border:1px solid var(--line-soft);border-radius:22px;padding:17px 19px;margin-bottom:13px;box-shadow:var(--shadow-card)}
+  td{border-bottom:0;padding:3px 0;font-size:.94rem}
+  td.num{text-align:left;font-family:"Libre Franklin",sans-serif;font-size:.94rem;font-weight:700;display:inline-block;width:auto;margin-right:14px}
+  td.num::before{font-weight:700;color:var(--muted);font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;margin-right:6px}
+  td.num:nth-child(2)::before{content:"Exact:"}
+  td.num:nth-child(3)::before{content:"Near-miss:"}
+  .two{gap:16px;margin-top:22px}
+  .panel{padding:22px;border-radius:24px}
+  footer{margin-top:48px;border-radius:30px 30px 0 0;padding-top:36px}
+  footer .srcs a{width:100%;justify-content:center;min-height:50px}
+}
+@media (max-width:380px){
+  .hero h1{font-size:2.02rem}
+  .appbar-right{display:none}
+  .stat b{font-size:1.42rem}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#exact">Skip to listings</a>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="appbar">
+      <span class="appbar-left"><span class="dot" aria-hidden="true"></span>Manhattan rentals</span>
+      <span class="appbar-right">Snapshot · Dec 7, 2026</span>
+    </div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">January 2027 · Under $5,000</p>
+        <h1>Manhattan 2 beds checked Dec 7, 2026 against the <em>hard filters</em></h1>
+        <p class="lede">Checked against all of the hard filters, including laundry in unit or in building. <strong>3 listings pass everything</strong>. The other 10 are close, and each one says exactly which filter it fails. Laundry was rechecked building by building: all 13 have laundry in unit or in building, so no card is left as laundry uncertain.</p>
+        <p class="criteria-line">2 bed · 1 bath<span class="sep">/</span>Doorman + elevator<span class="sep">/</span>Laundry in unit or in building<span class="sep">/</span><span style="white-space:nowrap">Max $5,000 / mo</span><span class="sep">/</span>January start, flexible by a few weeks</p>
+        <p class="areas">Midtown · Chelsea · West Village · Lower West Manhattan · Lower East Side · Financial District</p>
+      </div>
+      <figure class="hero-photo">
+        <img fetchpriority="high" decoding="async" width="1344" height="768" src="assets/hero.svg" alt="Modern minimalist corner apartment living room with black framed floor to ceiling windows, pale sofas, indoor plants and a city skyline view" />
+      </figure>
+    </div>
+  </div>
+</header>
+
+<div class="snapshot wrap">
+  <div class="snapshot-card">
+    <div class="stats">
+      <div class="stat"><b>3</b><small>Exact matches, all filters verified</small></div>
+      <div class="stat"><b>10</b><small>Near-misses, each labelled with why</small></div>
+      <div class="stat stat-range"><b>$4,300 to $5,000</b><small>Rent range across all 13</small></div>
+      <div class="stat"><b>0</b><small>Exact matches in Chelsea or West Village</small></div>
+    </div>
+    <div class="refresh-box" role="region" aria-label="Snapshot scan schedule">
+      <span class="refresh-label">Scan schedule</span>
+      <span class="refresh-schedule">Scans run daily at 8:30 AM and 4:00 PM ET</span>
+      <span class="refresh-sub">Refresh checks for the latest published snapshot and reloads this page. New results appear after the next scheduled scan is published.</span>
+      <button class="refresh-btn" id="refreshBtn" type="button">↻ Refresh</button>
+      <div class="refresh-progress" id="refreshProgress" hidden>
+        <div class="refresh-track" role="progressbar" aria-label="Refreshing" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="refreshTrack"><div class="refresh-fill" id="refreshFill"></div></div>
+        <p class="refresh-status" id="refreshStatus" role="status" aria-live="polite">Please wait for the bar to finish refreshing. Please avoid clicking multiple times.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toolbar wrap" role="region" aria-label="Filter listings">
+  <div class="toolbar-card">
+    <div class="toolbar-head">
+      <span class="toolbar-title">Explore the listings</span>
+      <span class="toolbar-hint">Filter by area, search, or sort by rent</span>
+    </div>
+    <div class="seg" id="hoodSeg" aria-label="Neighbourhood filter">
+      <button aria-pressed="true" data-hood="all">All areas</button>
+      <button aria-pressed="false" data-hood="Midtown">Midtown</button>
+      <button aria-pressed="false" data-hood="Financial District">Financial District</button>
+      <button aria-pressed="false" data-hood="Lower East Side">Lower East Side</button>
+      <button aria-pressed="false" data-hood="Chelsea">Chelsea</button>
+      <button aria-pressed="false" data-hood="West Village">West Village</button>
+    </div>
+    <div class="toolbar-row">
+      <select id="sortSel" aria-label="Sort listings">
+        <option value="price-asc">Lowest rent</option>
+        <option value="price-desc">Highest rent</option>
+        <option value="avail">Earliest available</option>
+      </select>
+      <input type="search" id="q" placeholder="Search address or source" aria-label="Search listings" />
+      <button class="shortlist-btn" id="openShortlist" aria-expanded="false" aria-controls="drawer">★ Shortlist (<span id="slCount">0</span>)</button>
+    </div>
+    <div class="filter-status">
+      <p id="resultCount" role="status" aria-live="polite"></p>
+      <button class="clear-filters" id="clearFilters" type="button" hidden>Clear filters</button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <div class="note" role="note">
+    <span class="note-mark" aria-hidden="true">i</span>
+    <p><strong>Please note: this page shows the latest published snapshot, not a live feed.</strong> Listings were captured on December 7, 2026. Scans run daily at 8:30 AM and 4:00 PM ET, and new results appear here after the next scan is published, so a listing may already be rented or repriced. Always re-confirm rent, availability, doorman, elevator, and laundry in unit or in building on the source listing before booking a tour. <strong>To share:</strong> tap <em>☆ Shortlist</em> on any listing, then open <em>Shortlist</em> in the filter bar to copy the picks or send them by email.</p>
+  </div>
+
+  <section id="exact">
+    <p class="sec-label">All filters met</p>
+    <div class="sec-head">
+      <h2>Exact matches, all hard filters met</h2>
+      <p>True 2-bed / 1-bath, ≤ $5,000, full-time doorman <em>and</em> elevator confirmed on the listing, plus laundry in unit or in building confirmed, available in the January window.</p>
+    </div>
+    <div class="grid" id="exactGrid"></div>
+    <div class="empty" id="exactEmpty">No exact matches match these filters. Tap Clear filters above to see all 13 listings, including the 3 exact matches.</div>
+  </section>
+
+  <section id="near">
+    <p class="sec-label">Trade-offs flagged</p>
+    <div class="sec-head">
+      <h2>Near-misses, clearly flagged</h2>
+      <p>These meet the budget, size, and neighbourhood, but fail one or more hard filters: a flex/convertible second bedroom, a virtual doorman instead of a staffed one, no doorman or elevator, or an availability date that could not be verified. Laundry is not the reason any of them is here: each one has laundry in unit or in building confirmed on its card. Included so you can decide if any trade-off is acceptable.</p>
+    </div>
+    <div class="grid" id="nearGrid"></div>
+    <div class="empty" id="nearEmpty">No near-misses match these filters. Tap Clear filters above to see all 13 listings.</div>
+  </section>
+
+  <section id="shortlistSection">
+    <div class="drawer" id="drawer" aria-live="polite">
+      <h3 style="font-size:1.3rem;margin-bottom:6px">Your shortlist</h3>
+      <p style="color:var(--muted);margin:0 0 12px">Kept for this viewing session on this device only. It is not shared with the other person, so copy it or email it to share your picks.</p>
+      <textarea id="slText" readonly aria-label="Shortlist text"></textarea>
+      <div class="drawer-actions">
+        <button class="btn primary" id="copyBtn">Copy shortlist</button>
+        <a class="btn" id="mailBtn" href="mailto:?subject=Manhattan%20apartment%20shortlist">Email shortlist</a>
+        <button class="btn" id="clearBtn">Clear</button>
+      </div>
+      <p id="copyMsg" role="status" aria-live="polite" style="margin:10px 0 0;font-size:.9rem;color:var(--good)"></p>
+      <p class="sr-only" id="slLive" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="coverage">
+    <p class="sec-label">By neighbourhood</p>
+    <div class="sec-head"><h2>Coverage by neighbourhood</h2><p>Where the under $5,000 doorman stock actually sits in this snapshot, and where it does not.</p></div>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th>Neighbourhood</th><th class="num">Exact</th><th class="num">Near-miss</th><th>What the snapshot found</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Midtown</strong> (incl. Garment District, Hell's Kitchen, Murray Hill edge)</td><td class="num">2</td><td class="num">4</td><td>Best hit rate. Both Midtown exact matches are in Midtown South / Garment District, just south of the Midtown core, with laundry in building listed for both buildings.</td></tr>
+        <tr><td><strong>Financial District</strong> (incl. Fulton / Seaport)</td><td class="num">1</td><td class="num">4</td><td>FiDi conversions supply most of the under-$5k stock, but many are “convertible” 2-beds, not true 2-beds. 106 Fulton Street is the FiDi exact match: its listing confirms a laundry room in the basement.</td></tr>
+        <tr><td><strong>Lower East Side</strong></td><td class="num">0</td><td class="num">2</td><td>Grand Street co-ops come close on price and both have laundry in building; doorman is attended-lobby or aggregator-only, not verified staffed doorman.</td></tr>
+        <tr><td><strong>Chelsea</strong></td><td class="num">0</td><td class="num">0</td><td>Closest find was a flex 2-bed at 200 W 24th St at $5,100 (over budget, so excluded).</td></tr>
+        <tr><td><strong>West Village</strong></td><td class="num">0</td><td class="num">0</td><td>No 2-bed doorman + elevator listing at or under $5,000 was found in this snapshot.</td></tr>
+        <tr><td><strong>Lower West Manhattan</strong></td><td class="num">0</td><td class="num">0</td><td>No qualifying listing surfaced; the FiDi / Seaport stock above is the nearest downtown-west supply.</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section id="tools">
+    <p class="sec-label">Calculator and checklist</p>
+    <div class="sec-head"><h2>Before you tour</h2><p>Work out the true monthly cost, then verify every hard filter in person.</p></div>
+    <div class="two">
+      <div class="panel calc-panel">
+        <h3>True monthly cost calculator</h3>
+        <label for="cRent">Gross rent ($ / month)</label>
+        <input id="cRent" type="number" value="4700" min="0" step="50">
+        <label for="cFree">Months free on the lease</label>
+        <select id="cFree"><option value="0">None</option><option value="1">1 month free</option><option value="1.5">1.5 months free</option><option value="2">2 months free</option></select>
+        <label for="cTerm">Lease term (months)</label>
+        <select id="cTerm"><option>12</option><option>13</option><option selected>14</option><option>16</option><option>18</option></select>
+        <label for="cFee">Broker fee</label>
+        <select id="cFee"><option value="0">No fee</option><option value="1">1 month's rent</option><option value="0.15">15% of annual rent</option></select>
+        <div class="calc-out" id="calcOut"></div>
+      </div>
+      <div class="panel">
+        <h3>Tour &amp; verify checklist</h3>
+        <ul class="checklist">
+          <li>Confirm the doorman is staffed, and the hours<small>“Virtual doorman” and “attended lobby” are not the same thing. 4 near-misses fail exactly here.</small></li>
+          <li>Confirm laundry is in unit or in building<small>Laundry is now a hard condition. A nearby laundromat does not count. Ask if it is in the unit or in the building, and check the floor and cost.</small></li>
+          <li>Walk both bedrooms with a tape measure<small>Ask outright: “Is this a true 2-bed, or a flex / convertible?”</small></li>
+          <li>Get the exact available date in writing<small>Target: Jan 1, 2027, with a few weeks' flex either side.</small></li>
+          <li>Ask gross vs. net-effective rent<small>Free months lower the net. The calculator on the left shows both.</small></li>
+          <li>Confirm total move-in: first month + deposit + any broker / amenity fees<small>Zillow listings note “fees may apply”. Get the full figure before applying.</small></li>
+          <li>Check the elevator certificate &amp; laundry floor<small>All 3 exact matches list laundry in building. Verify the laundry floor in person.</small></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <strong>Sources checked for this snapshot, Dec 7, 2026</strong>
+    <div class="srcs">
+      <a href="https://streeteasy.com/for-rent/nyc/price:-5000%7Carea:123,130,131,132,133,139,141,142%7Cbeds:2%7Copt_amenities:laundry,elevator,doorman?sort_by=price_asc" target="_blank" rel="noopener">StreetEasy: live filtered search ↗</a>
+      <span style="align-self:center">Also checked: Zillow · HotPads · Apartments.com · RentHop · CityRealty · Compass · Zumper · Homes.com (open any listing above to reach its source)</span>
+    </div>
+    <p>Snapshot compiled December 7, 2026. Scans run daily at 8:30 AM and 4:00 PM ET. Rents, availability, and amenities, including laundry in unit or in building, are as shown on the source listings on that date and can change or be rented without notice. Neighbourhood labels follow the listing sites, e.g. “Midtown South / Garment District” and “Fulton / Seaport” are the sites' labels for the Midtown and Financial District listings.</p>
+  </div>
+</footer>
+
+<script>
+var LISTINGS=[
+ {id:"w35",laundry:"building",addr:"248 West 35th Street #804",zip:"New York, NY 10001",hood:"Midtown",hoodLabel:"Midtown South · Garment District",rent:4600,beds:"2 bd",baths:"1 ba",sqft:null,avail:"Jan 1, 2027",availSort:"2027-01-01",type:"exact",source:"Zillow",url:"https://www.zillow.com/homedetails/248-W-35th-St-804-New-York-NY-10001/447349966_zpid/",points:["Doorman + elevator access listed; StreetEasy corroborates Doorman & Elevator for the building","Laundry in building: laundry facilities on each floor","Price dropped to $4,600 on Dec 4, 2026","Also on StreetEasy. Cross-check both before touring"],why:""},
+ {id:"7ave",laundry:"building",addr:"488 7th Avenue #11K",zip:"New York, NY 10018",hood:"Midtown",hoodLabel:"Midtown South · “heart of Midtown”",rent:4995,beds:"2 bd",baths:"1 ba",sqft:null,avail:"Available now",availSort:"2026-12-07",type:"exact",source:"Zillow",url:"https://www.zillow.com/homedetails/488-7th-Ave-APT-11K-New-York-NY-10018/2107374668_zpid/",points:["“24-hour doorman service” in the listing; Elevator in Facts & Features","Laundry in building: laundry on every floor","Listed Dec 2, 2026, the newest exact match in the snapshot","At $4,995 it sits $5 under the cap. Confirm no extra mandatory fees push it over"],why:""},
+ {id:"fulton",laundry:"building",addr:"106 Fulton Street #15C",zip:"New York, NY 10038",hood:"Financial District",hoodLabel:"Fulton / Seaport · Financial District",rent:4700,beds:"2 bd",baths:"1 ba",sqft:"850 sq ft",avail:"Jan 1, 2027",availSort:"2027-01-01",type:"exact",source:"StreetEasy · Compass",url:"https://streeteasy.com/building/106-fulton-street-new_york/15c",points:["Building amenities list full-time doorman + elevator","Laundry in building: laundry room in the basement, stated on the StreetEasy listing","$4,700 is the total monthly price on StreetEasy","850 sq ft with confirmed square footage"],why:""},
+ {id:"e41",laundry:"building",addr:"314 East 41st Street #105",zip:"New York, NY 10017",hood:"Midtown",hoodLabel:"Murray Hill · Midtown East edge",rent:4495,beds:"2 bd",baths:"1 ba",sqft:"817 sq ft",avail:"Available now",availSort:"2026-12-07",type:"near",source:"Zillow",url:"https://www.zillow.com/homedetails/314-E-41st-St-APT-105-New-York-NY-10017/466832981_zpid/",points:["Full-time doorman + concierge; elevator confirmed","Laundry in building: two laundry rooms in the building","Cheapest doorman option in the whole snapshot"],why:"Flex, not a true 2-bed. The second room needs a wall added to become a bedroom."},
+ {id:"w42",laundry:"unit",addr:"635 West 42nd Street #19B (The Atelier)",zip:"New York, NY 10036",hood:"Midtown",hoodLabel:"Hell's Kitchen · Midtown West",rent:4700,beds:"2 bd",baths:"1 ba",sqft:null,avail:"Jan 1, 2027",availSort:"2027-01-01",type:"near",source:"HotPads",url:"https://hotpads.com/635-w-42nd-st-new-york-ny-10036-7f8m/19b/pad",points:["Atelier building lists doorman + elevator on Apartments.com","Laundry in unit: in-unit washer and dryer listed for #19B","Available Jan 1, squarely in the target window"],why:"Likely a flex 2-bed. A past sale record for #19B shows 1 bed / 700 sq ft."},
+ {id:"w43",laundry:"building",addr:"335 West 43rd Street #4A",zip:"New York, NY 10036",hood:"Midtown",hoodLabel:"Hell's Kitchen · Midtown West",rent:4300,beds:"2 bd",baths:"1 ba",sqft:null,avail:"Jan 5, 2027",availSort:"2027-01-05",type:"near",source:"HotPads",url:"https://hotpads.com/335-w-43rd-st-new-york-ny-10036-42r1/4a/pad",points:["Renovated true 2-bed, queen-size bedrooms, laundry in building","Lowest rent on this page; available Jan 5"],why:"No doorman or elevator. 5-storey building; fails both amenity filters. Laundry in building is confirmed, so laundry is not the issue."},
+ {id:"e37",laundry:"building",addr:"213 East 37th Street #6F",zip:"New York, NY 10016",hood:"Midtown",hoodLabel:"Murray Hill · Midtown East edge",rent:4795,beds:"2 bd",baths:"1 ba",sqft:null,avail:"Jan 1, 2027",availSort:"2027-01-01",type:"near",source:"Zillow",url:"https://www.zillow.com/homedetails/213-E-37th-St-6F-New-York-NY-10016/2056574992_zpid/",points:["Elevator building; available Jan 1, 2027","Laundry in building: on-site laundry facilities listed for the building"],why:"Virtual doorman only (ButterflyMX), no staffed doorman."},
+ {id:"beaver",laundry:"building",addr:"56 Beaver Street #802",zip:"New York, NY 10004",hood:"Financial District",hoodLabel:"Financial District",rent:4795,beds:"2 bd",baths:"1 ba",sqft:"880 sq ft",avail:"Jan 8, 2027",availSort:"2027-01-08",type:"near",source:"Zillow",url:"https://www.zillow.com/homedetails/56-Beaver-St-APT-802-New-York-NY-10004/2126478098_zpid/",points:["880 sq ft, the largest near-miss; available Jan 8, within flex window","Elevator confirmed in listing features","Laundry in building: laundry room listed for the building"],why:"Convertible 2-bed, and no doorman evidence found on the listing."},
+ {id:"maiden",laundry:"building",addr:"11 Maiden Lane #11A",zip:"New York, NY 10038",hood:"Financial District",hoodLabel:"Financial District",rent:4800,beds:"2 bd",baths:"1 ba",sqft:null,avail:"Listed Nov 22, 2026 (date TBC)",availSort:"2027-03-01",type:"near",source:"StreetEasy",url:"https://streeteasy.com/building/9-maiden-lane-new_york/11a",points:["Two elevators + live-in super","Laundry in building: laundry on the 3rd floor","Listed Nov 22, 2026 on StreetEasy"],why:"Virtual doorman only. CityRealty lists the building as no-doorman. Availability date also unstated."},
+ {id:"john",laundry:"building",addr:"100 John Street #1714",zip:"New York, NY 10038",hood:"Financial District",hoodLabel:"Financial District",rent:4795,beds:"2 bd",baths:"1 ba",sqft:null,avail:"Available now",availSort:"2026-12-07",type:"near",source:"Zillow",url:"https://www.zillow.com/homedetails/100-John-St-APT-1714-New-York-NY-10038/2121495792_zpid/",points:["Elevator + concierge listed; available now","Laundry in building listed for the Aria building"],why:"“Large Convertible 2”, not a true 2-bed as configured."},
+ {id:"water",laundry:"building",addr:"200 Water Street #2018",zip:"New York, NY 10038",hood:"Financial District",hoodLabel:"Financial District",rent:5000,beds:"2 bd",baths:"1 ba",sqft:null,avail:"Date not stated",availSort:"2027-03-01",type:"near",source:"Diggz",url:"https://www.diggz.co/apartments-for-rent/200-water-st-2018-manhattan-nyc",points:["Already-converted 2-bed at exactly the $5,000 cap","Laundry in building: laundry room listed by Rockrose, the building owner"],why:"Availability date not stated, and this unit is on an aggregator listing only, so the January start cannot be verified for #2018."},
+ {id:"grand575",laundry:"building",addr:"575 Grand Street #E203",zip:"New York, NY 10002",hood:"Lower East Side",hoodLabel:"Lower East Side",rent:4500,beds:"2 bd",baths:"1 ba",sqft:null,avail:"Available now",availSort:"2026-12-07",type:"near",source:"Apartments.com · Rentberry",url:"https://rentberry.com/condos/163935064-two-br-575-grand-street-new-york-ny-10002-usa",points:["Elevator confirmed; 24hr security / attended lobby","Laundry in building: in-building laundry in the East River Coop","Available now on the Lower East Side"],why:"Attended lobby is not labelled a doorman, so staffing level is unverified."},
+ {id:"grand504",laundry:"building",addr:"504 Grand Street #C13",zip:"New York, NY 10002",hood:"Lower East Side",hoodLabel:"Lower East Side",rent:4800,beds:"2 bd",baths:"1 ba",sqft:null,avail:"Date not stated",availSort:"2027-03-01",type:"near",source:"Rentberry",url:"https://rentberry.com/condos/163935073-two-br-504-grand-street-new-york-ny-10002-usa",points:["Aggregator lists elevator + 24/7 or part-time doorman","Laundry in building: laundry room in the Amalgamated Dwellings"],why:"Availability unknown and doorman claim uncorroborated on a primary listing site. Verify before counting on it."}
+];
+var shortlist=new Set();
+var hoodFilter="all";
+function money(n){return "$"+n.toLocaleString("en-US");}
+function cardHTML(l){
+  var facts=[l.beds,l.baths]; if(l.sqft)facts.push(l.sqft); facts.push(l.avail);
+  var pts=l.points.map(function(p){return "<li>"+p+"</li>"}).join("");
+  var why=l.type==="near" ? '<div class="why"><b>Why it\u2019s a near-miss</b>'+l.why+"</div>" : "";
+  var badge=l.type==="exact" ? '<span class="badge exact">✓ Exact match</span>' : '<span class="badge near">Near-miss</span>';
+  var on=shortlist.has(l.id);
+  var laundryConfirmed=l.laundry==="building"||l.laundry==="unit";
+  var laundryText=l.laundry==="unit"?"Laundry in unit":l.laundry==="building"?"Laundry in building":"Laundry not confirmed";
+  var laundryHTML='<div class="laundry '+(laundryConfirmed?"confirmed":"unconfirmed")+'"><span class="mark" aria-hidden="true">'+(laundryConfirmed?"\u2713":"?")+'</span><span>'+laundryText+'</span></div>';
+  var mapAddr=l.addr.split(" #")[0].replace(/\s*\([^)]*\)/g,"")+", "+l.zip;
+  var mapUrl="https://maps.apple.com/?q="+encodeURIComponent(mapAddr);
+  return '<article class="card" data-id="'+l.id+'"><div class="top"><div class="price">'+money(l.rent)+'<small> / mo</small></div>'+badge+'</div>'
+    +'<div><h3>'+l.addr+'</h3><div class="hood">'+l.hoodLabel+' · '+l.zip+'</div></div>'
+    +'<div class="facts">'+facts.map(function(f){return "<span>"+f+"</span>"}).join("")+'</div>'+laundryHTML
+    +'<ul class="verify">'+pts+'</ul>'+why
+    +'<div class="actions"><a class="btn primary view-site" href="'+l.url+'" target="_blank" rel="noopener">View on '+l.source+' ↗</a>'
+    +'<a class="btn" href="'+mapUrl+'" target="_blank" rel="noopener" aria-label="Open '+mapAddr+' in Apple Maps">Apple Maps ↗</a>'
+    +'<button class="btn sl-btn" data-sl="'+l.id+'" aria-pressed="'+on+'" aria-label="'+(on?"Remove ":"Shortlist ")+l.addr+'">'+(on?"★ Shortlisted":"☆ Shortlist")+'</button></div></article>';
+}
+function render(){
+  var q=document.getElementById("q").value.trim().toLowerCase();
+  var sort=document.getElementById("sortSel").value;
+  function ok(l){ if(hoodFilter!=="all"&&l.hood!==hoodFilter)return false; if(q&&(l.addr+" "+l.hoodLabel+" "+l.source).toLowerCase().indexOf(q)===-1)return false; return true; }
+  function srt(a,b){ if(sort==="price-asc")return a.rent-b.rent; if(sort==="price-desc")return b.rent-a.rent; return a.availSort<b.availSort?-1:1; }
+  var ex=LISTINGS.filter(function(l){return l.type==="exact"&&ok(l)}).sort(srt);
+  var nr=LISTINGS.filter(function(l){return l.type==="near"&&ok(l)}).sort(srt);
+  document.getElementById("exactGrid").innerHTML=ex.map(cardHTML).join("");
+  document.getElementById("nearGrid").innerHTML=nr.map(cardHTML).join("");
+  var shown=ex.length+nr.length;
+  var filtersActive=hoodFilter!=="all"||q.length>0;
+  document.getElementById("resultCount").textContent=filtersActive
+    ? "Showing "+shown+" of "+LISTINGS.length+" listings: "+ex.length+" exact, "+nr.length+" near-miss."
+    : "Showing all "+LISTINGS.length+" listings: "+ex.length+" exact matches, "+nr.length+" near-misses.";
+  document.getElementById("clearFilters").hidden=!filtersActive;
+  document.getElementById("exactEmpty").style.display=ex.length?"none":"block";
+  document.getElementById("nearEmpty").style.display=nr.length?"none":"block";
+  document.querySelectorAll(".sl-btn").forEach(function(b){ b.addEventListener("click",function(){ toggleSL(b.getAttribute("data-sl")); }); });
+  updateDrawer();
+}
+function toggleSL(id){
+  var l=LISTINGS.filter(function(x){return x.id===id})[0];
+  if(shortlist.has(id)){ shortlist.delete(id); document.getElementById("slLive").textContent=(l?l.addr:"Listing")+" removed from your shortlist."; }
+  else { shortlist.add(id); document.getElementById("slLive").textContent=(l?l.addr:"Listing")+" added to your shortlist. "+shortlist.size+" shortlisted."; }
+  render();
+}
+function updateDrawer(){
+  document.getElementById("slCount").textContent=shortlist.size;
+  var lines=LISTINGS.filter(function(l){return shortlist.has(l.id)}).map(function(l){return "• "+l.addr+", "+l.zip+" | "+money(l.rent)+"/mo | "+l.avail+" | "+l.url;});
+  var txt=lines.length? "Manhattan apartment shortlist (snapshot Dec 7, 2026):\n"+lines.join("\n") : "No listings shortlisted yet. Tap ☆ Shortlist on any card.";
+  document.getElementById("slText").value=txt;
+  document.getElementById("mailBtn").href="mailto:?subject="+encodeURIComponent("Manhattan apartment shortlist")+"&body="+encodeURIComponent(txt);
+}
+document.getElementById("hoodSeg").addEventListener("click",function(e){ if(e.target.tagName!=="BUTTON")return; hoodFilter=e.target.getAttribute("data-hood"); this.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b===e.target?"true":"false")}); render(); });
+document.getElementById("clearFilters").addEventListener("click",function(){
+  hoodFilter="all";
+  document.getElementById("q").value="";
+  document.querySelectorAll("#hoodSeg button").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-hood")==="all"?"true":"false")});
+  render();
+});
+document.getElementById("sortSel").addEventListener("change",render);
+document.getElementById("q").addEventListener("input",render);
+function toggleDrawer(){
+  var d=document.getElementById("drawer");
+  d.classList.toggle("open");
+  var open=d.classList.contains("open");
+  document.getElementById("openShortlist").setAttribute("aria-expanded",open?"true":"false");
+  if(open){ var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches; d.scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"}); }
+}
+document.getElementById("openShortlist").addEventListener("click",toggleDrawer);
+document.getElementById("copyBtn").addEventListener("click",function(){ var t=document.getElementById("slText"); t.select(); var done=function(){document.getElementById("copyMsg").textContent="Copied. Paste it anywhere to share."}; if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t.value).then(done,done);} else { document.execCommand("copy"); done(); } });
+document.getElementById("clearBtn").addEventListener("click",function(){ shortlist.clear(); document.getElementById("copyMsg").textContent=""; document.getElementById("slLive").textContent="Shortlist cleared."; render(); });
+function calc(){
+  var rent=parseFloat(document.getElementById("cRent").value)||0;
+  var free=parseFloat(document.getElementById("cFree").value)||0;
+  var term=parseFloat(document.getElementById("cTerm").value)||12;
+  var feeSel=document.getElementById("cFee").value;
+  var fee= feeSel==="1"? rent : feeSel==="0.15"? rent*12*0.15 : 0;
+  var net= rent*(term-free)/term;
+  var moveIn= rent + rent + fee;
+  document.getElementById("calcOut").innerHTML="Net effective rent: <b>"+money(Math.round(net))+"/mo</b> over "+term+" months<br>Estimated move-in (first month + 1-month deposit"+(fee?" + broker fee":"")+"): <b>"+money(Math.round(moveIn))+"</b>";
+}
+["cRent","cFree","cTerm","cFee"].forEach(function(id){ document.getElementById(id).addEventListener("input",calc); document.getElementById(id).addEventListener("change",calc); });
+/* Refresh: checks for the latest published snapshot and reloads. It does not start a live scan. */
+var isRefreshing=false;
+document.getElementById("refreshBtn").addEventListener("click",function(){
+  if(isRefreshing) return;
+  isRefreshing=true;
+  var btn=this;
+  var wrap=document.getElementById("refreshProgress");
+  var fill=document.getElementById("refreshFill");
+  var track=document.getElementById("refreshTrack");
+  var status=document.getElementById("refreshStatus");
+  btn.disabled=true;
+  btn.textContent="Refreshing...";
+  btn.setAttribute("aria-disabled","true");
+  wrap.hidden=false;
+  status.textContent="Please wait for the bar to finish refreshing. Please avoid clicking multiple times.";
+  fill.style.width="0%";
+  track.setAttribute("aria-valuenow","0");
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var duration=reduce?700:2800;
+  var start=null;
+  var checkDone=false;
+  try{
+    var checkUrl=window.location.pathname+"?snapshot_check="+Date.now();
+    fetch(checkUrl,{method:"GET",cache:"no-store",credentials:"same-origin"}).then(function(){checkDone=true;}).catch(function(){checkDone=true;});
+  }catch(e){ checkDone=true; }
+  function step(ts){
+    if(!start) start=ts;
+    var pct=Math.min(100,Math.round(((ts-start)/duration)*100));
+    fill.style.width=pct+"%";
+    track.setAttribute("aria-valuenow",String(pct));
+    if(pct<100){ requestAnimationFrame(step); return; }
+    status.textContent="Refresh complete. Loading the latest published snapshot...";
+    setTimeout(function(){ window.location.reload(); },400);
+  }
+  requestAnimationFrame(step);
+});
+render(); calc();
+</script>
+</body>
+</html>
