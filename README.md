@@ -25,8 +25,6 @@ This project collects the strongest candidates into one page, separates exact ma
 ## Features
 
 - Exact matches and clearly flagged near-misses
-- Interactive map view, "The whole hunt, on one map", with price pins for every building in the snapshot, the exact match distinguished from near-misses, tap-a-pin unit previews, a north-to-south building list, and a static fallback map
-- Map pins, stats, building list, and detail panel stay in sync with the area and search filters
 - Neighborhood, search, and rent sorting filters
 - Listing cards with rent, availability, amenities, and source links
 - Apple Maps links for every address
@@ -53,7 +51,7 @@ Scheduled scans run daily at 8:30 AM and 4:00 PM ET, and the Vercel link above i
 2. Deduplicates the same unit across sources.
 3. Verifies every hard filter.
 4. Recomputes exact-match and near-miss counts from the final cards.
-5. Audits prices, dates, labels, coverage, map pins, building counts, and source links.
+5. Audits prices, dates, labels, coverage, and source links.
 6. Deploys the refreshed static page to Vercel.
 7. Verifies the public Vercel page loads without login and shows the new snapshot.
 
@@ -63,7 +61,7 @@ See [docs/architecture.md](docs/architecture.md) for the system design.
 
 - HTML, CSS, and vanilla JavaScript
 - Static hosting on Vercel
-- Python deployment helper using the Vercel connector available in the build environment; it extracts inlined assets, compresses images, and uploads files separately so the map library and fallback map fit connector limits. It reads the Vercel team ID from the `VERCEL_TEAM_ID` environment variable
+- Python deployment helper using the Vercel connector available in the build environment; it extracts inlined assets, compresses images, and uploads files separately to fit connector limits. It reads the Vercel team ID from the `VERCEL_TEAM_ID` environment variable
 - Scheduled research and verification workflow
 
 ## Run locally
@@ -92,7 +90,7 @@ Then visit `http://localhost:8000`.
 
 ## Current snapshot in this repository
 
-The committed `index.html` reflects the Dec 8, 2026 scan: 1 exact match, 47 near-misses, and 40 buildings on the map. Listing facts are time-sensitive and are refreshed by the scheduled scans on the live Vercel page.
+The committed `index.html` reflects the Dec 8, 2026 scan: 1 exact match and 47 near-misses. Listing facts are time-sensitive and are refreshed by the scheduled scans on the live Vercel page.
 
 ## Notes
 

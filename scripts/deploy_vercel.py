@@ -2,10 +2,10 @@
 """Deploy the exported NYC rental listings page to Vercel production.
 
 This helper is specific to the Muse environment used to maintain the live
-snapshot. The exported page inlines its hero photo, map library, fallback map,
+snapshot. The exported page inlines its hero photo, large scripts and other assets,
 and other assets, which makes a single deployment request too large for the
 connector command line. This script extracts those assets, compresses images,
-splits the large map library into chunks loaded in order by a small inline
+splits any large script into chunks loaded in order by a small inline
 loader, uploads every file separately, then creates a production deployment
 referencing the uploaded files.
 
@@ -116,7 +116,7 @@ def main() -> int:
             return match.group(0)
         names = []
         for index in range(0, len(data), 80_000):
-            name = f"map-library-{len(names) + 1}.txt"
+            name = f"library-{len(names) + 1}.txt"
             names.append(name)
             assets.append((name, data[index : index + 80_000]))
         loader = (
