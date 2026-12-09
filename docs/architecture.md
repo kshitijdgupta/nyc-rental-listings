@@ -27,10 +27,11 @@ Shareable public link
 
 The frontend is a single static page using HTML, CSS, and vanilla JavaScript. It provides:
 
-- Neighborhood filters
+- Neighborhood filters for the 11 location options covering Manhattan below 59th Street to South Ferry
 - Text search
 - Rent sorting
-- Exact-match and near-miss sections
+- Interactive map view with price pins per building, exact-match and near-miss styling, tap-a-pin unit previews, a north-to-south building list, and a static fallback map; map state follows the area and search filters
+- Exact-match and near-miss sections, with large 1 bedroom flex units in near-misses only
 - Session shortlist
 - True-cost calculator
 - Tour checklist
@@ -48,7 +49,9 @@ Production is hosted on Vercel at:
 
 https://nyc-rental-listings.vercel.app
 
-After every successful scan and audit, the refreshed page is exported and deployed to the same Vercel project. The public URL stays stable while the content changes.
+After every successful scan and audit, the refreshed page is exported and deployed to the same Vercel project, which is the primary shareable link. The public URL stays stable while the content changes.
+
+The exported page inlines the hero photo, map library, fallback map, and other assets. The deployment helper in `scripts/deploy_vercel.py` extracts those assets, compresses images, splits the large map library into chunks loaded in order, and uploads each file separately before creating the production deployment. It expects the Vercel team ID in the `VERCEL_TEAM_ID` environment variable; no team ID or credential is stored in this repository.
 
 ## Trade-offs
 

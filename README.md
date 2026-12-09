@@ -12,16 +12,21 @@ This project collects the strongest candidates into one page, separates exact ma
 
 ## Search criteria
 
-- Manhattan only: Midtown, Chelsea, West Village, Lower West Manhattan, Lower East Side, and Financial District
-- 2 bedrooms, 1 bathroom
+- All of Manhattan below the 59th Street / Columbus Circle line, down to South Ferry
+- Location options: Hell's Kitchen, Midtown, Murray Hill / Kips Bay, Chelsea, Flatiron / Gramercy, Greenwich Village, West Village, East Village, SoHo / Tribeca, Lower East Side, and Financial District / Battery Park City
+- Exact matches: true 2 bedrooms, 1 bathroom
 - Doorman and elevator
 - Laundry in unit or in building
 - Maximum rent: $5,000/month
 - January lease start, flexible by a few weeks
+- Very large 1 bedroom / 1 bathroom units that can credibly be flexed into a 2 bedroom appear in near-misses only, never as exact matches
+- Listings from 635 West 42nd Street are permanently excluded
 
 ## Features
 
 - Exact matches and clearly flagged near-misses
+- Interactive map view, "The whole hunt, on one map", with price pins for every building in the snapshot, the exact match distinguished from near-misses, tap-a-pin unit previews, a north-to-south building list, and a static fallback map
+- Map pins, stats, building list, and detail panel stay in sync with the area and search filters
 - Neighborhood, search, and rent sorting filters
 - Listing cards with rent, availability, amenities, and source links
 - Apple Maps links for every address
@@ -42,15 +47,15 @@ See [docs/verification.md](docs/verification.md) for the full protocol.
 
 ## How updates work
 
-Scheduled scans run daily at 8:30 AM and 4:00 PM ET. Each scan:
+Scheduled scans run daily at 8:30 AM and 4:00 PM ET, and the Vercel link above is the primary shareable link. Each scan:
 
 1. Searches major public listing sources.
 2. Deduplicates the same unit across sources.
 3. Verifies every hard filter.
 4. Recomputes exact-match and near-miss counts from the final cards.
-5. Audits prices, dates, labels, coverage, and source links.
+5. Audits prices, dates, labels, coverage, map pins, building counts, and source links.
 6. Deploys the refreshed static page to Vercel.
-7. Verifies the public Vercel page loads without login.
+7. Verifies the public Vercel page loads without login and shows the new snapshot.
 
 See [docs/architecture.md](docs/architecture.md) for the system design.
 
@@ -58,7 +63,7 @@ See [docs/architecture.md](docs/architecture.md) for the system design.
 
 - HTML, CSS, and vanilla JavaScript
 - Static hosting on Vercel
-- Python deployment helper using the Vercel connector available in the build environment
+- Python deployment helper using the Vercel connector available in the build environment; it extracts inlined assets, compresses images, and uploads files separately so the map library and fallback map fit connector limits. It reads the Vercel team ID from the `VERCEL_TEAM_ID` environment variable
 - Scheduled research and verification workflow
 
 ## Run locally
@@ -84,6 +89,10 @@ Then visit `http://localhost:8000`.
 └── scripts/
     └── deploy_vercel.py
 ```
+
+## Current snapshot in this repository
+
+The committed `index.html` reflects the Dec 8, 2026 scan: 1 exact match, 47 near-misses, and 40 buildings on the map. Listing facts are time-sensitive and are refreshed by the scheduled scans on the live Vercel page.
 
 ## Notes
 
