@@ -31,7 +31,7 @@ The frontend is a single static page using HTML, CSS, and vanilla JavaScript. It
 - Text search
 - Rent sorting
 - Exact-match and near-miss sections, with large 1 bedroom flex units in near-misses only
-- A compact "One question away" section near the top, recomputed from each scan, listing near-misses whose only blocker is one answerable question
+- A compact "One question away" section near the top, recomputed from each scan, listing true 2 bedroom near-misses whose only blocker is one answerable question. Flex units are excluded from this section and appear only in near-misses
 - Session shortlist
 - True-cost calculator
 - Tour checklist

@@ -25,7 +25,7 @@ This project collects the strongest candidates into one page, separates exact ma
 ## Features
 
 - Exact matches and clearly flagged near-misses
-- "One question away" section highlighting near-misses blocked by a single unresolved question, with the exact question to ask
+- "One question away" section highlighting true 2 bedroom near-misses blocked by a single unresolved question, with the exact question to ask. Flex units are not shown there; they appear only in the near-miss section
 - Neighborhood, search, and rent sorting filters
 - Listing cards with rent, availability, amenities, and source links
 - Apple Maps links for every address

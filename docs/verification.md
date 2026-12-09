@@ -36,4 +36,4 @@ An early version labelled several buildings as laundry-unconfirmed because the e
 
 ## One question away
 
-The "One question away" section is derived from the same evidence check: it surfaces at most a few near-misses whose only blocker is one unresolved, answerable question. It never promotes a unit to an exact match, and flex units stay labelled as flex in near-misses only.
+The "One question away" section is derived from the same evidence check: it surfaces at most a few near-misses whose only blocker is one unresolved, answerable question. It never promotes a unit to an exact match. Flex units are not included in this section; they stay labelled as flex in the near-miss section only.
