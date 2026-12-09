@@ -135,6 +135,53 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .clear-filters:hover{background:var(--bluegrey-bg)}
 .clear-filters[hidden]{display:none}
 
+/* ---------- One question away ---------- */
+.one-q{padding:26px 0 0}
+.one-q-card{background:var(--hero-bg);color:var(--hero-ink);border-radius:28px;box-shadow:var(--shadow);padding:28px}
+.one-q-head{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:10px 40px;align-items:end;margin-bottom:20px}
+.one-q-head h2{font-size:clamp(1.8rem,3.4vw,2.4rem);letter-spacing:-.01em}
+.one-q-head h2 em{font-style:italic;color:var(--hero-accent)}
+.one-q-head p{margin:0;color:var(--hero-muted);font-size:.96rem;line-height:1.6}
+.one-q-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.one-q-item{background:var(--surface);color:var(--ink);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.one-q-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.one-q-rent{font-family:"Newsreader",Georgia,serif;font-size:1.65rem;font-weight:700;line-height:1;white-space:nowrap}
+.one-q-rent small{font-family:"Libre Franklin",sans-serif;font-size:.8rem;font-weight:500;color:var(--muted)}
+.one-q-item h3{font-size:1.18rem;line-height:1.25;overflow-wrap:break-word}
+.one-q-area{color:var(--muted);font-size:.88rem;margin-top:-6px}
+.one-q-facts{list-style:none;margin:0;padding:0;font-size:.9rem;line-height:1.5}
+.one-q-facts li{position:relative;padding:2px 0 2px 18px}
+.one-q-facts li::before{content:"✓";position:absolute;left:0;top:2px;color:var(--bush);font-weight:800}
+.one-q-ask{background:var(--warn-bg);color:var(--ink);border-radius:14px;padding:12px 14px;font-size:.94rem;line-height:1.55}
+.one-q-ask b{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--warn);margin-bottom:3px}
+.one-q-note{margin:0;font-size:.85rem;line-height:1.55;color:var(--muted)}
+.one-q-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:4px}
+.one-q-actions .btn{min-height:48px;padding:10px 8px;font-size:.88rem}
+.one-q-flex{margin-top:14px;border:1px solid var(--hero-line);border-radius:20px;padding:18px 20px;
+  display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px 32px;align-items:center}
+.one-q-flex-label{display:inline-flex;margin:0 0 8px;padding:5px 12px;border-radius:999px;background:var(--bluegrey-bg);
+  color:var(--bluegrey-dark);font-size:.76rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.one-q-flex h3{font-size:1.25rem;line-height:1.25}
+.one-q-flex p{margin:5px 0 0;color:var(--hero-muted);font-size:.92rem;line-height:1.6}
+.one-q-flex p strong{color:var(--hero-ink)}
+.one-q-flex .one-q-actions{margin-top:0;padding-top:0}
+.one-q-flex .btn:not(.view-site){border-color:var(--hero-line);color:var(--hero-ink)}
+.one-q-flex .btn:not(.view-site):hover{background:rgba(255,248,234,.1)}
+.card{scroll-margin-top:20px}
+.card.jump-highlight{outline:3px solid var(--bush);outline-offset:3px}
+@media (max-width:900px){
+  .one-q-head{grid-template-columns:1fr}
+  .one-q-grid{grid-template-columns:1fr}
+  .one-q-flex{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .one-q{padding-top:20px}
+  .one-q-card{border-radius:24px;padding:21px 18px}
+  .one-q-item{padding:18px;border-radius:18px}
+  .one-q-flex{padding:17px 18px;border-radius:18px}
+  .one-q-actions .btn{min-height:50px}
+}
+
 /* ---------- Sections ---------- */
 main{padding-bottom:8px}
 section{padding:54px 0 4px;scroll-margin-top:20px}
@@ -349,6 +396,74 @@ footer p{margin:0;max-width:62em}
   </div>
 </div>
 
+<section class="one-q wrap" aria-labelledby="oneQuestionTitle">
+  <div class="one-q-card">
+    <div class="one-q-head">
+      <h2 id="oneQuestionTitle">One <em>question</em> away</h2>
+      <p>Three true 2 beds in this snapshot are each blocked by one answerable question. Each stays a near-miss until that answer is confirmed.</p>
+    </div>
+    <div class="one-q-grid">
+      <article class="one-q-item">
+        <div class="one-q-top"><span class="one-q-rent">$4,430<small> / mo</small></span><span class="badge near">Near-miss</span></div>
+        <h3>598 10th Avenue #3B</h3>
+        <p class="one-q-area">Hell's Kitchen · True 2 bd · 1 ba</p>
+        <ul class="one-q-facts">
+          <li>Available Dec 31, 2026</li>
+          <li>Elevator</li>
+          <li>Laundry in building</li>
+        </ul>
+        <div class="one-q-ask"><b>Ask</b>Is there a staffed doorman, and what are the hours?</div>
+        <div class="one-q-actions">
+          <button class="btn" type="button" data-jump="tenth-3b">Jump to full card</button>
+          <a class="btn view-site" href="https://streeteasy.com/building/598-10-avenue-new_york/3b" target="_blank" rel="noopener">View on StreetEasy ↗</a>
+        </div>
+      </article>
+      <article class="one-q-item">
+        <div class="one-q-top"><span class="one-q-rent">$4,495<small> / mo</small></span><span class="badge near">Near-miss</span></div>
+        <h3>314 East 41st Street #105</h3>
+        <p class="one-q-area">Murray Hill · True 2 bd · 1 ba · 817 sq ft</p>
+        <ul class="one-q-facts">
+          <li>24-hour doorman</li>
+          <li>Elevator</li>
+          <li>Laundry in building</li>
+        </ul>
+        <div class="one-q-ask"><b>Ask</b>Is it available for a January 2027 start, and on what exact date?</div>
+        <p class="one-q-note">Not freshly re-verified in the Dec 9 morning scan beyond an index snippet.</p>
+        <div class="one-q-actions">
+          <button class="btn" type="button" data-jump="e41-105">Jump to full card</button>
+          <a class="btn view-site" href="https://streeteasy.com/building/314-east-41-street-new_york/105" target="_blank" rel="noopener">View on StreetEasy ↗</a>
+        </div>
+      </article>
+      <article class="one-q-item">
+        <div class="one-q-top"><span class="one-q-rent">$4,700<small> / mo</small></span><span class="badge near">Near-miss</span></div>
+        <h3>106 Fulton Street #15C</h3>
+        <p class="one-q-area">Financial District · True 2 bd · 1 ba · 850 sq ft</p>
+        <ul class="one-q-facts">
+          <li>Available Jan 1, 2027</li>
+          <li>Elevator</li>
+          <li>Laundry in building</li>
+        </ul>
+        <div class="one-q-ask"><b>Ask</b>Is the doorman staffed in person or virtual, and what are the hours?</div>
+        <div class="one-q-actions">
+          <button class="btn" type="button" data-jump="fulton-15c">Jump to full card</button>
+          <a class="btn view-site" href="https://streeteasy.com/building/106-fulton-street-new_york/15c" target="_blank" rel="noopener">View on StreetEasy ↗</a>
+        </div>
+      </article>
+    </div>
+    <div class="one-q-flex">
+      <div>
+        <p class="one-q-flex-label">Flex alternative · Near-miss only</p>
+        <h3>350 East 30th Street #4A</h3>
+        <p><strong>$3,999 / mo</strong> · Kips Bay · 875 sq ft large 1 bed flex to 2 · 1 ba · Available Jan 1, 2027 · 24/7 doorman · Elevator · Laundry in building. The flex layout keeps it a near-miss only.</p>
+      </div>
+      <div class="one-q-actions">
+        <button class="btn" type="button" data-jump="e30-4a">Jump to full card</button>
+        <a class="btn view-site" href="https://streeteasy.com/building/350-east-30-street-new_york/4a" target="_blank" rel="noopener">View on StreetEasy ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <div class="toolbar wrap" role="region" aria-label="Filter listings">
   <div class="toolbar-card">
     <div class="toolbar-head">
@@ -556,7 +671,7 @@ function cardHTML(l){
   var laundryHTML='<div class="laundry '+(laundryConfirmed?"confirmed":"unconfirmed")+'"><span class="mark" aria-hidden="true">'+(laundryConfirmed?"\u2713":"?")+'</span><span>'+laundryText+'</span></div>';
   var mapAddr=l.addr.split(" #")[0].replace(/\s*\([^)]*\)/g,"")+", "+l.zip;
   var mapUrl="https://maps.apple.com/?q="+encodeURIComponent(mapAddr);
-  return '<article class="card" data-id="'+l.id+'"><div class="top"><div class="price">'+money(l.rent)+'<small> / mo</small></div>'+badge+'</div>'
+  return '<article class="card" id="listing-'+l.id+'" data-id="'+l.id+'"><div class="top"><div class="price">'+money(l.rent)+'<small> / mo</small></div>'+badge+'</div>'
     +'<div><h3>'+l.addr+'</h3><div class="hood">'+l.hoodLabel+' · '+l.zip+'</div></div>'
     +'<div class="facts">'+facts.map(function(f){return "<span>"+f+"</span>"}).join("")+'</div>'+laundryHTML
     +'<ul class="verify">'+pts+'</ul>'+why
@@ -662,6 +777,20 @@ document.getElementById("refreshBtn").addEventListener("click",function(){
     setTimeout(function(){ window.location.reload(); },400);
   }
   requestAnimationFrame(step);
+});
+document.querySelectorAll("[data-jump]").forEach(function(b){
+  b.addEventListener("click",function(){
+    hoodFilter="all";
+    document.getElementById("q").value="";
+    document.querySelectorAll("#hoodSeg button").forEach(function(x){x.setAttribute("aria-pressed",x.getAttribute("data-hood")==="all"?"true":"false")});
+    render();
+    var card=document.getElementById("listing-"+b.getAttribute("data-jump"));
+    if(!card) return;
+    var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    card.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
+    card.classList.add("jump-highlight");
+    setTimeout(function(){card.classList.remove("jump-highlight");},2600);
+  });
 });
 render(); calc();
 </script>

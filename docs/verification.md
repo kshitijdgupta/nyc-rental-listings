@@ -33,3 +33,7 @@ Listings from 635 West 42nd Street are permanently excluded and must not appear 
 ## Why this matters
 
 An early version labelled several buildings as laundry-unconfirmed because the evidence already on the page was incomplete. A building-by-building recheck showed that every listing actually had laundry in unit or in building. The protocol above was added to prevent that class of mistake from returning after future refreshes.
+
+## One question away
+
+The "One question away" section is derived from the same evidence check: it surfaces at most a few near-misses whose only blocker is one unresolved, answerable question. It never promotes a unit to an exact match, and flex units stay labelled as flex in near-misses only.
