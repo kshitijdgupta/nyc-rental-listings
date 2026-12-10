@@ -91,7 +91,7 @@ Then visit `http://localhost:8000`.
 
 ## Current snapshot in this repository
 
-The committed `index.html` reflects the Dec 10, 2026 scan: 1 exact match and 51 near-misses. Listing facts are time-sensitive and are refreshed by the scheduled scans on the live Vercel page.
+The committed `index.html` reflects the Dec 10, 2026 scan: 1 exact match and 53 near-misses. Listing facts are time-sensitive and are refreshed by the scheduled scans on the live Vercel page.
 
 ## Notes
 
