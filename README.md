@@ -91,7 +91,7 @@ Then visit `http://localhost:8000`.
 
 ## Current snapshot in this repository
 
-The committed `index.html` reflects the Dec 11, 2026 update: 1 exact match and 53 near-misses, with 350 West 46th Street #8D added to "One question away" as a true 2 bedroom near-miss. Listing facts are time-sensitive and are refreshed by the scheduled scans on the live Vercel page.
+The committed `index.html` reflects the Dec 11, 2026 4:00 PM ET scan: 1 exact match and 57 near-misses (58 total). Added near-miss: 45 Wall Street #2209. Updated 106 Fulton Street #9F to $4,400 shown. "One question away" lists 4 true 2 bedroom near-misses, including 350 West 46th Street #8D; flex units stay in near-misses only. Listing facts are time-sensitive and are refreshed by the scheduled scans on the live Vercel page.
 
 ## Notes
 

@@ -1,21 +1,15 @@
 #!/usr/bin/env python3
 """Deploy the exported NYC rental listings page to Vercel production.
 
-This helper is specific to the Muse environment used to maintain the live
-snapshot. The exported page inlines its hero photo, large scripts and other assets,
-and other assets, which makes a single deployment request too large for the
-connector command line. This script extracts those assets, compresses images,
-splits any large script into chunks loaded in order by a small inline
-loader, uploads every file separately, then creates a production deployment
-referencing the uploaded files.
-
-Set VERCEL_TEAM_ID in the environment before running it.
+The exported page inlines the hero photo, which makes a single deployment
+request too large for the connector command line. This script extracts and
+lightly compresses that photo, uploads the HTML and photo separately, then
+creates a production deployment referencing the uploaded files.
 """
 import base64
 import hashlib
 import io
 import json
-import os
 import pathlib
 import re
 import subprocess
@@ -24,7 +18,7 @@ import sys
 from PIL import Image
 
 HTML = pathlib.Path.home() / "workspace/your_files/nyc-rental-apartment-listings/nyc-rental-apartment-listings.html"
-TEAM_ID = os.environ.get("VERCEL_TEAM_ID", "")
+TEAM_ID = "team_uN96cefZTq4cUclSblGu88jJ"
 PROJECT_NAME = "nyc-rental-listings"
 
 
@@ -66,9 +60,6 @@ def upload(data: bytes):
 
 
 def main() -> int:
-    if not TEAM_ID:
-        print("Set VERCEL_TEAM_ID before running this script.", file=sys.stderr)
-        return 1
     if not HTML.exists():
         print(f"Missing exported HTML: {HTML}", file=sys.stderr)
         return 1
@@ -116,7 +107,7 @@ def main() -> int:
             return match.group(0)
         names = []
         for index in range(0, len(data), 80_000):
-            name = f"library-{len(names) + 1}.txt"
+            name = f"map-library-{len(names) + 1}.txt"
             names.append(name)
             assets.append((name, data[index : index + 80_000]))
         loader = (
