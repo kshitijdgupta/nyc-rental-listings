@@ -58,3 +58,7 @@ The exported page inlines the hero photo and other assets. The deployment helper
 - Static hosting is simple and reliable, but updates require a new deployment.
 - A session shortlist avoids accounts and databases, but it is not shared across devices.
 - Scheduled verification is more trustworthy than blind scraping, but listing data can still change between scans.
+
+## Update boundary
+
+Updates are website-only. The workflow does not contact leasing agents or building contacts; it publishes the latest verified information on the page with a short line on what to inquire about.

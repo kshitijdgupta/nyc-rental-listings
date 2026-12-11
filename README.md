@@ -91,9 +91,11 @@ Then visit `http://localhost:8000`.
 
 ## Current snapshot in this repository
 
-The committed `index.html` reflects the Dec 10, 2026 scan: 1 exact match and 53 near-misses. Listing facts are time-sensitive and are refreshed by the scheduled scans on the live Vercel page.
+The committed `index.html` reflects the Dec 11, 2026 update: 1 exact match and 53 near-misses, with 350 West 46th Street #8D added to "One question away" as a true 2 bedroom near-miss. Listing facts are time-sensitive and are refreshed by the scheduled scans on the live Vercel page.
 
 ## Notes
+
+Website updates only: no outreach to leasing contacts is made from this project. The page may be updated with the latest information and a short line on what to inquire about.
 
 The live page is a published snapshot, not a live feed. Rent, availability, and amenities should always be re-confirmed on the source listing before booking a tour.
 
